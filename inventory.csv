@@ -1,0 +1,21 @@
+# PgBouncer fleet inventory
+# region,name,host,port,admin_db,user_env,pass_env,sslmode
+#
+#   region     - free-form grouping label (e.g. AWS region or datacenter)
+#   name       - friendly instance name shown in the report
+#   host       - hostname/IP of the PgBouncer instance
+#   port       - PgBouncer listen port (commonly 6432)
+#   admin_db   - the PgBouncer admin/virtual database to connect to (usually "pgbouncer")
+#   user_env   - name of the environment variable holding the admin/stats user
+#   pass_env   - name of the environment variable holding that user's password
+#   sslmode    - libpq sslmode (optional, defaults to "prefer" if left blank)
+#
+# The user_env/pass_env columns are NOT credentials themselves - they are the
+# names of environment variables that must be exported before running
+# check-fleet.sh (see .env.example). Nothing sensitive belongs in this file.
+
+region,name,host,port,admin_db,user_env,pass_env,sslmode
+us-east-1,pgb-us-east-1a,pgbouncer-us-east-1a.internal,6432,pgbouncer,PGB_US_EAST_USER,PGB_US_EAST_PASS,prefer
+us-east-1,pgb-us-east-1b,pgbouncer-us-east-1b.internal,6432,pgbouncer,PGB_US_EAST_USER,PGB_US_EAST_PASS,prefer
+eu-west-1,pgb-eu-west-1a,pgbouncer-eu-west-1a.internal,6432,pgbouncer,PGB_EU_WEST_USER,PGB_EU_WEST_PASS,prefer
+ap-south-1,pgb-ap-south-1a,pgbouncer-ap-south-1a.internal,6432,pgbouncer,PGB_AP_SOUTH_USER,PGB_AP_SOUTH_PASS,prefer

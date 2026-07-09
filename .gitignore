@@ -1,0 +1,16 @@
+# Real credentials (see .env.example) - never commit these
+.env
+.env.*
+!.env.example
+
+# OS cruft
+.DS_Store
+Thumbs.db
+
+# Editor swap/backup files
+*.swp
+*.swo
+*~
+
+# Ad-hoc logs/output from running check-fleet.sh manually
+*.log
